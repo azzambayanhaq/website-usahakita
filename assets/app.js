@@ -110,15 +110,4 @@
       }
     });
   });
-
-  /* Subtle platform hint */
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  const androidCard = document.querySelector(".download-card.coming");
-  if (isAndroid && androidCard) {
-    const note = androidCard.querySelector(".fine-print");
-    if (note) {
-      note.textContent =
-        "Anda membuka halaman ini dari Android. APK sedang disiapkan; tombol unduhan akan aktif setelah build selesai.";
-    }
-  }
 })();

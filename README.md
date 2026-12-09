@@ -20,7 +20,8 @@ Situs statis tanpa build step: HTML, CSS, dan JavaScript murni. Dihosting dengan
 │   ├── favicon.svg
 │   └── og-image.png            # Gambar pratinjau sosial 1200x630
 ├── downloads/
-│   └── UsahaKita-Windows-Setup-1.4.1-x64.exe
+│   ├── UsahaKita-Windows-Setup-1.4.1-x64.exe
+│   └── UsahaKita-Android-1.4.1.apk
 └── tool/
     └── make-og.ps1             # Skrip pembuat og-image.png (Windows)
 ```
@@ -43,17 +44,21 @@ Situs statis tanpa build step: HTML, CSS, dan JavaScript murni. Dihosting dengan
 4. Hapus installer lama bila sudah tidak dipakai agar repo tetap ringan.
 5. Commit dan push ke `main`.
 
-## Menambah APK Android
+## Memperbarui APK Android
 
-Saat APK siap:
+1. Build APK release dari repo aplikasi: `flutter build apk --release`.
+2. Salin ke `downloads/UsahaKita-Android-<versi>.apk`.
+3. Hitung checksum:
 
-1. Letakkan di `downloads/UsahaKita-Android-1.4.1.apk`.
-2. Di `index.html`, pada kartu Android:
-   - ganti `<button class="btn btn-disabled" ...>` menjadi `<a class="btn btn-primary btn-block" href="downloads/..." download>`,
-   - ubah badge `Segera hadir` menjadi `Tersedia` (`status-pill soon` → `status-pill live`),
-   - isi ukuran file dan checksum.
-3. Perbarui teks "sedang disiapkan" pada hero, FAQ, dan catatan unduhan.
-4. Perbarui `assets/app.js` bila hint Android tidak lagi diperlukan.
+   ```powershell
+   Get-FileHash .\downloads\UsahaKita-Android-1.4.1.apk -Algorithm SHA256
+   ```
+
+4. Perbarui di `index.html`: tautan APK, teks versi/ukuran, dan nilai `#sha256-android`.
+5. Hapus APK lama bila sudah tidak dipakai.
+6. Commit dan push ke `main`.
+
+> **Penting:** APK 1.4.1 ditandatangani dengan keystore rilis baru yang dibuat 9 Desember 2026 karena keystore 1.4.0 tidak ditemukan. APK ini **tidak bisa dipasang sebagai update** di atas 1.4.0. Pengguna lama harus backup → uninstall → install → restore. Keystore dan kata sandinya disimpan di `E:\UsahaKita-Keys` (di luar repo) dan `android/keystore/usahakita-release.jks` (di-ignore Git). Jangan pernah menghapus keduanya.
 
 ## Menjalankan lokal
 
