@@ -1,0 +1,7 @@
+# Local preview helpers
+tool/preview-*.html
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
