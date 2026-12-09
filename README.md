@@ -20,7 +20,7 @@ Situs statis tanpa build step: HTML, CSS, dan JavaScript murni. Dihosting dengan
 │   ├── favicon.svg
 │   └── og-image.png            # Gambar pratinjau sosial 1200x630
 ├── downloads/
-│   └── UsahaKita-Windows-Setup-1.4.0-x64.exe
+│   └── UsahaKita-Windows-Setup-1.4.1-x64.exe
 └── tool/
     └── make-og.ps1             # Skrip pembuat og-image.png (Windows)
 ```
@@ -47,7 +47,7 @@ Situs statis tanpa build step: HTML, CSS, dan JavaScript murni. Dihosting dengan
 
 Saat APK siap:
 
-1. Letakkan di `downloads/UsahaKita-Android-1.4.0.apk`.
+1. Letakkan di `downloads/UsahaKita-Android-1.4.1.apk`.
 2. Di `index.html`, pada kartu Android:
    - ganti `<button class="btn btn-disabled" ...>` menjadi `<a class="btn btn-primary btn-block" href="downloads/..." download>`,
    - ubah badge `Segera hadir` menjadi `Tersedia` (`status-pill soon` → `status-pill live`),
