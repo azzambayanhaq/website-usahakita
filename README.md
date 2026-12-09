@@ -12,6 +12,8 @@ Situs statis tanpa build step: HTML, CSS, dan JavaScript murni. Dihosting dengan
 .
 ├── index.html                  # Halaman utama
 ├── 404.html                    # Halaman 404
+├── robots.txt                  # Aturan crawler + sitemap
+├── sitemap.xml                 # Sitemap satu halaman
 ├── assets/
 │   ├── styles.css              # Semua gaya
 │   ├── app.js                  # Navigasi, reveal, salin SHA-256
