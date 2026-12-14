@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6f3" />
+    <meta name="description" content="Hamm — pencatatan keuangan offline untuk tim kecil." />
+    <script>
+      try {
+        const stored = localStorage.getItem('nd-theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        const storedLang = localStorage.getItem('nd-language');
+        if (storedLang === 'en' || storedLang === 'id') document.documentElement.lang = storedLang;
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = theme === 'dark' ? '#120f10' : '#faf6f3';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./app.css" />
+    <title>Hamm — Keuangan Tim</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Lewati ke konten</a>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="Hamm">
+        <div class="sidebar-head">
+          <a class="brand" href="#overview" aria-label="Hamm">
+            <span class="brand-mark" aria-hidden="true">H</span>
+            <span class="brand-copy">
+              <strong>Hamm</strong>
+              <small aria-hidden="true">Keuangan tim</small>
+            </span>
+          </a>
+          <button class="icon-btn only-mobile" id="close-menu" type="button" aria-label="Tutup navigasi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <nav class="side-nav" id="side-nav" aria-label="Navigasi utama">
+          <a href="#overview" data-view-link="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z" /></svg>
+            <span data-i18n="navOverview">Ringkasan</span>
+          </a>
+          <a href="#transactions" data-view-link="transactions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /><circle cx="18" cy="17" r="2" /></svg>
+            <span data-i18n="navTransactions">Transaksi</span>
+          </a>
+          <a href="#budgets" data-view-link="budgets">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9m5 9V5m5 13v-7m5 7V8" /></svg>
+            <span data-i18n="navBudgets">Anggaran</span>
+          </a>
+          <a href="#reports" data-view-link="reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7V4Z" /><path d="M14 4v4h4M10 13h5M10 16h5" /></svg>
+            <span data-i18n="navReports">Laporan</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="badge">Hamm · Lokal</span>
+          <p data-i18n="demoNote">Data tersimpan di perangkat ini. Tidak ada data yang dikirim ke server.</p>
+          <button class="link-btn" id="reset-demo" type="button" data-i18n="resetDemo">Atur ulang data demo</button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="icon-btn only-mobile" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div class="page-id">
+            <p class="kicker">Hamm / Keuangan Tim</p>
+            <h1 id="page-title">Ringkasan</h1>
+          </div>
+          <div class="top-actions">
+            <div class="month-switch" role="group" aria-label="Pilih bulan" id="month-switch">
+              <button class="icon-btn" id="prev-month" type="button" aria-label="Bulan sebelumnya">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg>
+              </button>
+              <span class="month-label" id="month-label" aria-live="polite">Desember 2026</span>
+              <button class="icon-btn" id="next-month" type="button" aria-label="Bulan berikutnya">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti tema"></button>
+            <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa">EN</button>
+            <button class="btn primary add-btn" id="add-tx" type="button" aria-label="Tambah transaksi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              <span data-i18n="addTransaction">Tambah transaksi</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main" class="view" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <dialog class="dialog" id="tx-dialog" aria-labelledby="tx-dialog-title">
+      <form id="tx-form" novalidate>
+        <div class="dialog-head">
+          <div>
+            <span class="mono">Hamm / Transaksi</span>
+            <h2 id="tx-dialog-title">Tambah transaksi</h2>
+          </div>
+          <button class="icon-btn" type="button" data-close-dialog aria-label="Tutup">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="type-toggle" role="group" aria-label="Jenis transaksi">
+          <label>
+            <input type="radio" name="type" value="expense" checked />
+            <span data-i18n="expense">Pengeluaran</span>
+          </label>
+          <label>
+            <input type="radio" name="type" value="income" />
+            <span data-i18n="income">Pemasukan</span>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="tx-amount" data-i18n="amount">Jumlah</label>
+            <div class="money-input">
+              <span aria-hidden="true">Rp</span>
+              <input id="tx-amount" name="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="tx-date" data-i18n="date">Tanggal</label>
+            <input id="tx-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="tx-category" data-i18n="category">Kategori</label>
+            <select id="tx-category" name="category" required></select>
+          </div>
+          <div class="field">
+            <label for="tx-method" data-i18n="method">Metode</label>
+            <select id="tx-method" name="method"></select>
+          </div>
+          <div class="field full">
+            <label for="tx-desc" data-i18n="description">Keterangan</label>
+            <input id="tx-desc" name="description" type="text" maxlength="120" required placeholder="Misalnya: konsumsi rapat pengurus" />
+          </div>
+          <div class="field full">
+            <label for="tx-receipt">
+              <span data-i18n="receipt">Bukti</span>
+              <span class="optional" data-i18n="optional">(opsional)</span>
+            </label>
+            <input id="tx-receipt" name="receipt" type="file" accept="image/*" />
+            <p class="hint" data-i18n="receiptHint">Gambar disimpan lokal di perangkat ini dan tidak diunggah ke mana pun.</p>
+            <div class="receipt-preview" id="receipt-preview" hidden>
+              <img id="receipt-image" alt="Pratinjau bukti transaksi" />
+              <button class="link-btn" id="remove-receipt" type="button" data-i18n="removeReceipt">Hapus bukti</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="btn ghost" type="button" data-close-dialog data-i18n="cancel">Batal</button>
+          <button class="btn primary" type="submit" id="tx-submit" data-i18n="saveTransaction">Simpan transaksi</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog dialog-sm" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="dialog-head">
+        <div>
+          <span class="mono" data-i18n="confirmKicker">Hamm / Konfirmasi</span>
+          <h2 id="confirm-title">Hapus transaksi?</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <p class="dialog-copy" id="confirm-body"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" data-close-dialog data-i18n="cancel">Batal</button>
+        <button class="btn danger" type="button" id="confirm-action" data-i18n="delete">Hapus</button>
+      </div>
+    </dialog>
+
+    <dialog class="dialog dialog-sm receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+      <div class="dialog-head">
+        <div>
+          <span class="mono" data-i18n="receiptKicker">Hamm / Bukti</span>
+          <h2 id="receipt-title" data-i18n="receiptTitle">Bukti transaksi</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <img class="receipt-full" id="receipt-full" alt="Bukti transaksi" />
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="menu-scrim" id="menu-scrim" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

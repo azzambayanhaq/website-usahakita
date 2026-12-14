@@ -5,3 +5,8 @@ tool/preview-*.html
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Hamm desktop build output
+node_modules/
+release/
+dist/
